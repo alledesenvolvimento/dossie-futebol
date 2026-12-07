@@ -1,0 +1,35 @@
+from app.core.database import Base
+from app.models.entidades import (
+    Clube,
+    ClubeApelido,
+    Competicao,
+    Conquista,
+    EdicaoCompeticao,
+    Estadio,
+    Jogador,
+    LogIngestao,
+    MarcoHistorico,
+    Midia,
+    ParticipacaoPartida,
+    Partida,
+    PessoaClube,
+    Recorde,
+)
+
+__all__ = [
+    "Base",
+    "Clube",
+    "ClubeApelido",
+    "Competicao",
+    "Conquista",
+    "EdicaoCompeticao",
+    "Estadio",
+    "Jogador",
+    "LogIngestao",
+    "MarcoHistorico",
+    "Midia",
+    "ParticipacaoPartida",
+    "Partida",
+    "PessoaClube",
+    "Recorde",
+]

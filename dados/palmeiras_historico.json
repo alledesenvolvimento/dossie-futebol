@@ -1,0 +1,717 @@
+{
+  "partidas": [
+    {
+      "id_externo": "hist-1915-01-24-savoya",
+      "data": "1915-01-24",
+      "hora": null,
+      "temporada": "1915",
+      "competicao": {
+        "nome": "Amistoso",
+        "categoria": "amistoso",
+        "ambito": "amistoso",
+        "oficial": false
+      },
+      "mandante": "Savoya",
+      "visitante": "Palestra Itália",
+      "gols_mandante": 0,
+      "gols_visitante": 2,
+      "estadio": "Votorantim",
+      "cidade": "Sorocaba",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1915-10-03-santos",
+      "data": "1915-10-03",
+      "hora": null,
+      "temporada": "1915",
+      "competicao": {
+        "nome": "Amistoso",
+        "categoria": "amistoso",
+        "ambito": "amistoso",
+        "oficial": false
+      },
+      "mandante": "Palestra Itália",
+      "visitante": "Santos",
+      "gols_mandante": 0,
+      "gols_visitante": 7,
+      "estadio": "Parque Antarctica",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1951-07-18-juventus",
+      "data": "1951-07-18",
+      "hora": "15:00:00",
+      "temporada": "1951",
+      "competicao": {
+        "nome": "Copa Rio Internacional",
+        "categoria": "internacional",
+        "ambito": "mundial",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Juventus",
+      "gols_mandante": 1,
+      "gols_visitante": 0,
+      "estadio": "Maracanã",
+      "cidade": "Rio de Janeiro",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1951-07-22-juventus",
+      "data": "1951-07-22",
+      "hora": "15:00:00",
+      "temporada": "1951",
+      "competicao": {
+        "nome": "Copa Rio Internacional",
+        "categoria": "internacional",
+        "ambito": "mundial",
+        "oficial": true
+      },
+      "mandante": "Juventus",
+      "visitante": "Palmeiras",
+      "gols_mandante": 2,
+      "gols_visitante": 2,
+      "estadio": "Maracanã",
+      "cidade": "Rio de Janeiro",
+      "pais": "Brasil",
+      "publico": 100093,
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1993-06-12-corinthians",
+      "data": "1993-06-12",
+      "hora": "16:00:00",
+      "temporada": "1993",
+      "competicao": {
+        "nome": "Campeonato Paulista",
+        "categoria": "estadual",
+        "ambito": "estadual",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Corinthians",
+      "gols_mandante": 4,
+      "gols_visitante": 0,
+      "estadio": "Morumbi",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "publico": 104401,
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1993-12-19-vitoria",
+      "data": "1993-12-19",
+      "hora": "16:00:00",
+      "temporada": "1993",
+      "competicao": {
+        "nome": "Campeonato Brasileiro",
+        "categoria": "liga",
+        "ambito": "nacional",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Vitória",
+      "gols_mandante": 2,
+      "gols_visitante": 0,
+      "estadio": "Morumbi",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "publico": 88644,
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1999-06-16-deportivo-cali",
+      "data": "1999-06-16",
+      "hora": "21:40:00",
+      "temporada": "1999",
+      "competicao": {
+        "nome": "Copa Libertadores da América",
+        "categoria": "copa",
+        "ambito": "continental",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Deportivo Cali",
+      "gols_mandante": 2,
+      "gols_visitante": 1,
+      "penaltis_mandante": 4,
+      "penaltis_visitante": 3,
+      "estadio": "Palestra Itália",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "publico": 32000,
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1999-07-15-vale-daosta",
+      "data": "1999-07-15",
+      "hora": null,
+      "temporada": "1999",
+      "competicao": {
+        "nome": "Amistoso",
+        "categoria": "amistoso",
+        "ambito": "amistoso",
+        "oficial": false
+      },
+      "mandante": "Combinado Vale d'Aosta",
+      "visitante": "Palmeiras",
+      "gols_mandante": 0,
+      "gols_visitante": 15,
+      "cidade": "Vale d'Aosta",
+      "pais": "Itália",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1999-11-30-manchester-united",
+      "data": "1999-11-30",
+      "hora": "08:15:00",
+      "temporada": "1999",
+      "competicao": {
+        "nome": "Copa Intercontinental",
+        "categoria": "internacional",
+        "ambito": "mundial",
+        "oficial": true
+      },
+      "mandante": "Manchester United",
+      "visitante": "Palmeiras",
+      "gols_mandante": 1,
+      "gols_visitante": 0,
+      "estadio": "Estádio Nacional de Tóquio",
+      "cidade": "Tóquio",
+      "pais": "Japão",
+      "publico": 53372,
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-2020-08-08-corinthians",
+      "data": "2020-08-08",
+      "hora": "16:30:00",
+      "temporada": "2020",
+      "competicao": {
+        "nome": "Campeonato Paulista",
+        "categoria": "estadual",
+        "ambito": "estadual",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Corinthians",
+      "gols_mandante": 1,
+      "gols_visitante": 1,
+      "penaltis_mandante": 4,
+      "penaltis_visitante": 3,
+      "estadio": "Allianz Parque",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-2021-01-30-santos",
+      "data": "2021-01-30",
+      "hora": "17:00:00",
+      "temporada": "2020",
+      "competicao": {
+        "nome": "Copa Libertadores da América",
+        "categoria": "copa",
+        "ambito": "continental",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Santos",
+      "gols_mandante": 1,
+      "gols_visitante": 0,
+      "estadio": "Maracanã",
+      "cidade": "Rio de Janeiro",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-2021-11-27-flamengo",
+      "data": "2021-11-27",
+      "hora": "17:00:00",
+      "temporada": "2021",
+      "competicao": {
+        "nome": "Copa Libertadores da América",
+        "categoria": "copa",
+        "ambito": "continental",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Flamengo",
+      "gols_mandante": 2,
+      "gols_visitante": 1,
+      "estadio": "Estádio Centenário",
+      "cidade": "Montevidéu",
+      "pais": "Uruguai",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-2022-03-02-athletico-pr",
+      "data": "2022-03-02",
+      "hora": "21:30:00",
+      "temporada": "2022",
+      "competicao": {
+        "nome": "Recopa Sul-Americana",
+        "categoria": "copa",
+        "ambito": "continental",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Athletico Paranaense",
+      "gols_mandante": 2,
+      "gols_visitante": 0,
+      "estadio": "Allianz Parque",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-2022-04-03-sao-paulo",
+      "data": "2022-04-03",
+      "hora": "16:00:00",
+      "temporada": "2022",
+      "competicao": {
+        "nome": "Campeonato Paulista",
+        "categoria": "estadual",
+        "ambito": "estadual",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "São Paulo",
+      "gols_mandante": 4,
+      "gols_visitante": 0,
+      "estadio": "Allianz Parque",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-2023-01-28-flamengo",
+      "data": "2023-01-28",
+      "hora": "16:30:00",
+      "temporada": "2023",
+      "competicao": {
+        "nome": "Supercopa do Brasil",
+        "categoria": "copa",
+        "ambito": "nacional",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Flamengo",
+      "gols_mandante": 4,
+      "gols_visitante": 3,
+      "estadio": "Mané Garrincha",
+      "cidade": "Brasília",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-2023-04-09-agua-santa",
+      "data": "2023-04-09",
+      "hora": "16:00:00",
+      "temporada": "2023",
+      "competicao": {
+        "nome": "Campeonato Paulista",
+        "categoria": "estadual",
+        "ambito": "estadual",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Água Santa",
+      "gols_mandante": 4,
+      "gols_visitante": 0,
+      "estadio": "Allianz Parque",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "status": "finalizada"
+    }
+  ],
+  "conquistas": [
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa Rio Internacional", "categoria": "internacional", "ambito": "mundial", "oficial": true },
+      "ano": 1951,
+      "titulo_exibicao": "Copa Rio Internacional 1951",
+      "tecnico": "Ventura Cambón"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Taça Brasil", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 1960,
+      "titulo_exibicao": "Campeonato Brasileiro (Taça Brasil) 1960",
+      "tecnico": "Osvaldo Brandão"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Taça Brasil", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 1967,
+      "titulo_exibicao": "Campeonato Brasileiro (Taça Brasil) 1967",
+      "tecnico": "Aymoré Moreira"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Torneio Roberto Gomes Pedrosa", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 1967,
+      "titulo_exibicao": "Campeonato Brasileiro (Robertão) 1967",
+      "tecnico": "Mário Travaglini"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Torneio Roberto Gomes Pedrosa", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 1969,
+      "titulo_exibicao": "Campeonato Brasileiro (Robertão) 1969",
+      "tecnico": "Rubens Minelli"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Campeonato Brasileiro", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 1972,
+      "titulo_exibicao": "Campeonato Brasileiro 1972",
+      "tecnico": "Osvaldo Brandão"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Campeonato Brasileiro", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 1973,
+      "titulo_exibicao": "Campeonato Brasileiro 1973",
+      "tecnico": "Osvaldo Brandão"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Campeonato Brasileiro", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 1993,
+      "titulo_exibicao": "Campeonato Brasileiro 1993",
+      "tecnico": "Vanderlei Luxemburgo"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Campeonato Brasileiro", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 1994,
+      "titulo_exibicao": "Campeonato Brasileiro 1994",
+      "tecnico": "Vanderlei Luxemburgo"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa do Brasil", "categoria": "copa", "ambito": "nacional", "oficial": true },
+      "ano": 1998,
+      "titulo_exibicao": "Copa do Brasil 1998",
+      "tecnico": "Luiz Felipe Scolari"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa Mercosul", "categoria": "copa", "ambito": "continental", "oficial": true },
+      "ano": 1998,
+      "titulo_exibicao": "Copa Mercosul 1998",
+      "tecnico": "Luiz Felipe Scolari"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa Libertadores da América", "categoria": "copa", "ambito": "continental", "oficial": true },
+      "ano": 1999,
+      "titulo_exibicao": "Copa Libertadores 1999",
+      "tecnico": "Luiz Felipe Scolari"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa dos Campeões", "categoria": "copa", "ambito": "nacional", "oficial": true },
+      "ano": 2000,
+      "titulo_exibicao": "Copa dos Campeões 2000",
+      "tecnico": "Marco Aurélio"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa do Brasil", "categoria": "copa", "ambito": "nacional", "oficial": true },
+      "ano": 2012,
+      "titulo_exibicao": "Copa do Brasil 2012",
+      "tecnico": "Luiz Felipe Scolari"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa do Brasil", "categoria": "copa", "ambito": "nacional", "oficial": true },
+      "ano": 2015,
+      "titulo_exibicao": "Copa do Brasil 2015",
+      "tecnico": "Marcelo Oliveira"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Campeonato Brasileiro", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 2016,
+      "titulo_exibicao": "Campeonato Brasileiro 2016",
+      "tecnico": "Cuca"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Campeonato Brasileiro", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 2018,
+      "titulo_exibicao": "Campeonato Brasileiro 2018",
+      "tecnico": "Luiz Felipe Scolari"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa Libertadores da América", "categoria": "copa", "ambito": "continental", "oficial": true },
+      "ano": 2020,
+      "titulo_exibicao": "Copa Libertadores 2020",
+      "tecnico": "Abel Ferreira"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa do Brasil", "categoria": "copa", "ambito": "nacional", "oficial": true },
+      "ano": 2020,
+      "titulo_exibicao": "Copa do Brasil 2020",
+      "tecnico": "Abel Ferreira"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Copa Libertadores da América", "categoria": "copa", "ambito": "continental", "oficial": true },
+      "ano": 2021,
+      "titulo_exibicao": "Copa Libertadores 2021",
+      "tecnico": "Abel Ferreira"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Recopa Sul-Americana", "categoria": "copa", "ambito": "continental", "oficial": true },
+      "ano": 2022,
+      "titulo_exibicao": "Recopa Sul-Americana 2022",
+      "tecnico": "Abel Ferreira"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Campeonato Brasileiro", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 2022,
+      "titulo_exibicao": "Campeonato Brasileiro 2022",
+      "tecnico": "Abel Ferreira"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Supercopa do Brasil", "categoria": "copa", "ambito": "nacional", "oficial": true },
+      "ano": 2023,
+      "titulo_exibicao": "Supercopa do Brasil 2023",
+      "tecnico": "Abel Ferreira"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": { "nome": "Campeonato Brasileiro", "categoria": "liga", "ambito": "nacional", "oficial": true },
+      "ano": 2023,
+      "titulo_exibicao": "Campeonato Brasileiro 2023",
+      "tecnico": "Abel Ferreira"
+    }
+  ],
+  "marcos_historicos": [
+    {
+      "clube": "Palmeiras",
+      "ano": 1914,
+      "data_exata": "1914-08-26",
+      "titulo": "Fundação do Palestra Itália",
+      "narrativa": "Fundado em 26 de agosto de 1914 por imigrantes italianos em São Paulo como Palestra Itália.",
+      "ordem": 1
+    },
+    {
+      "clube": "Palmeiras",
+      "ano": 1942,
+      "data_exata": "1942-09-20",
+      "titulo": "A Arrancada Heroica",
+      "narrativa": "Em meio à Segunda Guerra Mundial, o clube passa a se chamar Sociedade Esportiva Palmeiras e conquista o Paulistão de 1942 em cima do São Paulo no Pacaembu.",
+      "ordem": 2
+    },
+    {
+      "clube": "Palmeiras",
+      "ano": 1951,
+      "data_exata": "1951-07-22",
+      "titulo": "Conquista da Copa Rio Internacional",
+      "narrativa": "Diante de mais de 100 mil pessoas no Maracanã, o Palmeiras empata em 2 a 2 com a Juventus após vencer a ida por 1 a 0 e levanta a Copa Rio.",
+      "ordem": 3
+    },
+    {
+      "clube": "Palmeiras",
+      "ano": 1965,
+      "data_exata": "1965-09-07",
+      "titulo": "Academia veste a camisa da Seleção Brasileira",
+      "narrativa": "Na inauguração do Mineirão, o elenco do Palmeiras representa integralmente a Seleção Brasileira e vence o Uruguai por 3 a 0.",
+      "ordem": 4
+    },
+    {
+      "clube": "Palmeiras",
+      "ano": 1993,
+      "data_exata": "1993-06-12",
+      "titulo": "Fim do jejum com 4 x 0 na final do Paulista",
+      "narrativa": "Com Vanderlei Luxemburgo no comando, o Palmeiras goleia o Corinthians por 4 a 0 no Morumbi e encerra o jejum de títulos.",
+      "ordem": 5
+    },
+    {
+      "clube": "Palmeiras",
+      "ano": 1999,
+      "data_exata": "1999-06-16",
+      "titulo": "Primeiro título da Copa Libertadores",
+      "narrativa": "No Palestra Itália, o Palmeiras vence o Deportivo Cali nos pênaltis (4 a 3) sob o comando de Luiz Felipe Scolari e conquista a América.",
+      "ordem": 6
+    },
+    {
+      "clube": "Palmeiras",
+      "ano": 2020,
+      "data_exata": "2021-01-30",
+      "titulo": "Tríplice Coroa e início da Era Abel Ferreira",
+      "narrativa": "O clube conquista o Paulistão 2020, a Libertadores 2020 (1 x 0 Santos no Maracanã) e a Copa do Brasil 2020 na mesma temporada.",
+      "ordem": 7
+    }
+  ],
+  "recordes": [
+    {
+      "clube": "Palmeiras",
+      "categoria": "titulo",
+      "titulo": "Maior campeão do Campeonato Brasileiro",
+      "valor_destaque": "12 títulos",
+      "descricao": "Líder isolado em conquistas nacionais da Série A (1960 a 2023)."
+    },
+    {
+      "clube": "Palmeiras",
+      "categoria": "jogos",
+      "titulo": "Jogador com mais partidas pelo clube",
+      "valor_destaque": "902 jogos — Ademir da Guia",
+      "descricao": "O Divino atuou pelo Palmeiras entre 1962 e 1977."
+    },
+    {
+      "clube": "Palmeiras",
+      "categoria": "artilharia",
+      "titulo": "Maior artilheiro da história",
+      "valor_destaque": "323 gols — Heitor",
+      "descricao": "Marcou época no Palestra Itália entre 1916 e 1931."
+    },
+    {
+      "clube": "Palmeiras",
+      "categoria": "titulo",
+      "titulo": "Jogador com mais títulos oficiais",
+      "valor_destaque": "14 títulos — Gustavo Gómez",
+      "descricao": "Zagueiro e capitão líder em conquistas oficiais pelo clube."
+    },
+    {
+      "clube": "Palmeiras",
+      "categoria": "jogos",
+      "titulo": "Técnico com mais jogos no comando",
+      "valor_destaque": "586 jogos — Osvaldo Brandão",
+      "descricao": "Comandou o clube em múltiplas passagens vitoriosas."
+    },
+    {
+      "clube": "Palmeiras",
+      "categoria": "goleada",
+      "titulo": "Maior goleada em amistoso internacional",
+      "valor_destaque": "15 x 0 vs Vale d'Aosta (1999)",
+      "descricao": "Aplicada em excursão pela Itália em 15 de julho de 1999."
+    }
+  ],
+  "participacoes": [
+    { "data": "1951-07-18", "clube": "Palmeiras", "jogador": "Rodrigues Tatu", "posicao": "Atacante", "gols": 1 },
+    { "data": "1951-07-22", "clube": "Palmeiras", "jogador": "Rodrigues Tatu", "posicao": "Atacante", "gols": 1 },
+    { "data": "1951-07-22", "clube": "Palmeiras", "jogador": "Liminha", "posicao": "Atacante", "gols": 1 },
+    { "data": "1993-06-12", "clube": "Palmeiras", "jogador": "Evair", "posicao": "Atacante", "gols": 2 },
+    { "data": "1993-06-12", "clube": "Palmeiras", "jogador": "Zinho", "posicao": "Meia", "gols": 1 },
+    { "data": "1993-06-12", "clube": "Palmeiras", "jogador": "Edílson", "posicao": "Atacante", "gols": 1 },
+    { "data": "1993-12-19", "clube": "Palmeiras", "jogador": "Evair", "posicao": "Atacante", "gols": 1 },
+    { "data": "1993-12-19", "clube": "Palmeiras", "jogador": "Zinho", "posicao": "Meia", "gols": 1 },
+    { "data": "1999-06-16", "clube": "Palmeiras", "jogador": "Evair", "posicao": "Atacante", "gols": 1 },
+    { "data": "1999-06-16", "clube": "Palmeiras", "jogador": "Marcos", "posicao": "Goleiro", "gols": 0 },
+    { "data": "2021-01-30", "clube": "Palmeiras", "jogador": "Breno Lopes", "posicao": "Atacante", "gols": 1 },
+    { "data": "2021-11-27", "clube": "Palmeiras", "jogador": "Raphael Veiga", "posicao": "Meia", "gols": 1 },
+    { "data": "2021-11-27", "clube": "Palmeiras", "jogador": "Deyverson", "posicao": "Atacante", "gols": 1 },
+    { "data": "2022-03-02", "clube": "Palmeiras", "jogador": "Zé Rafael", "posicao": "Meia", "gols": 1 },
+    { "data": "2022-03-02", "clube": "Palmeiras", "jogador": "Danilo", "posicao": "Volante", "gols": 1 },
+    { "data": "2022-04-03", "clube": "Palmeiras", "jogador": "Raphael Veiga", "posicao": "Meia", "gols": 2 },
+    { "data": "2022-04-03", "clube": "Palmeiras", "jogador": "Danilo", "posicao": "Volante", "gols": 2 },
+    { "data": "2023-01-28", "clube": "Palmeiras", "jogador": "Raphael Veiga", "posicao": "Meia", "gols": 2 },
+    { "data": "2023-01-28", "clube": "Palmeiras", "jogador": "Gabriel Menino", "posicao": "Meia", "gols": 2 },
+    { "data": "2023-04-09", "clube": "Palmeiras", "jogador": "Gabriel Menino", "posicao": "Meia", "gols": 2 },
+    { "data": "2023-04-09", "clube": "Palmeiras", "jogador": "Endrick", "posicao": "Atacante", "gols": 1 },
+    { "data": "2023-04-09", "clube": "Palmeiras", "jogador": "Flaco López", "posicao": "Atacante", "nacionalidade": "Argentina", "gols": 1 }
+  ],
+  "pessoas": [
+    {
+      "clube": "Palmeiras",
+      "nome": "Ezequiel Simone",
+      "papel": "presidente",
+      "periodo_texto": "1914",
+      "observacoes": "Primeiro presidente da história do Palestra Itália."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Ítalo Adami",
+      "papel": "presidente",
+      "periodo_texto": "1941–1942",
+      "titulos_total": 1,
+      "observacoes": "Presidente durante a Arrancada Heroica e mudança de nome para Palmeiras em 1942."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Mário Beni",
+      "papel": "presidente",
+      "periodo_texto": "1951–1952",
+      "titulos_total": 1,
+      "observacoes": "Presidente na conquista da Copa Rio Internacional de 1951."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Delfino Facchina",
+      "papel": "presidente",
+      "periodo_texto": "1959–1970",
+      "titulos_total": 8,
+      "observacoes": "Presidente na era da Primeira Academia."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Paschoal Giuliano",
+      "papel": "presidente",
+      "periodo_texto": "1971–1976",
+      "titulos_total": 5,
+      "observacoes": "Presidente na era da Segunda Academia."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Mustafá Contursi",
+      "papel": "presidente",
+      "periodo_texto": "1993–2005",
+      "titulos_total": 9,
+      "observacoes": "Presidente nas conquistas da Era Parmalat e Libertadores 1999."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Paulo Nobre",
+      "papel": "presidente",
+      "periodo_texto": "2013–2016",
+      "titulos_total": 2,
+      "observacoes": "Presidente da reestruturação financeira, inauguração do Allianz Parque e títulos de 2015–2016."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Maurício Galiotte",
+      "papel": "presidente",
+      "periodo_texto": "2017–2021",
+      "titulos_total": 5,
+      "observacoes": "Presidente nas conquistas do Brasileiro 2018, Tríplice Coroa 2020 e Libertadores 2021."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Leila Pereira",
+      "papel": "presidente",
+      "periodo_texto": "2022–presente",
+      "titulos_total": 7,
+      "observacoes": "Primeira mulher presidente do clube; era de múltiplos títulos nacionais e estaduais."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Alexandre Mattos",
+      "papel": "diretor",
+      "periodo_texto": "2015–2019",
+      "titulos_total": 3,
+      "observacoes": "Diretor de futebol nas conquistas da Copa do Brasil 2015 e Brasileiros 2016 e 2018."
+    },
+    {
+      "clube": "Palmeiras",
+      "nome": "Anderson Barros",
+      "papel": "diretor",
+      "periodo_texto": "2020–presente",
+      "titulos_total": 11,
+      "observacoes": "Diretor de futebol na Era Abel Ferreira (Libertadores, Brasileiros, Copas do Brasil, Recopa, Supercopa e Paulistas)."
+    }
+  ]
+}

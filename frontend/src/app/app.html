@@ -1,0 +1,909 @@
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      @if (clube()?.escudo_url; as escudo) {
+        <img class="crest-img" [src]="escudo" [alt]="clube()?.nome_curto || 'Escudo'" />
+      } @else {
+        <div class="crest">{{ clube()?.sigla || 'SEP' }}</div>
+      }
+      <div>
+        <strong>{{ title() }}</strong>
+        <div class="muted">Enciclopédia por Clubes · Competições Oficiais e Amistosos</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button
+        type="button"
+        class="btn"
+        [class.active]="mostrarAdmin()"
+        (click)="alternarAdmin()"
+      >
+        Curadoria / Admin
+      </button>
+      <button type="button" class="btn" (click)="toggleTheme()">
+        {{ theme() === 'light' ? 'Tema escuro' : 'Tema claro' }}
+      </button>
+    </div>
+  </header>
+
+  @if (mostrarAdmin()) {
+    <app-admin-panel
+      [clubeSlug]="clubeSlug"
+      [partidaEmFoco]="partidaSelecionada()"
+      (fechar)="mostrarAdmin.set(false)"
+      (atualizado)="carregarTudo()"
+    />
+  } @else if (erroCarregamento()) {
+    <section class="panel" style="margin-top: 1.25rem;">
+      <h2>Não foi possível carregar o dossiê</h2>
+      <p class="muted">Verifique se a API FastAPI está rodando e tente novamente.</p>
+      <button type="button" class="btn active" (click)="carregarTudo()">Tentar novamente</button>
+    </section>
+  } @else {
+    @if (clube(); as c) {
+      <section class="hero">
+        <div>
+          <span class="tag">Clube em foco</span>
+          <h1>{{ c.nome }}</h1>
+          <div class="muted">
+            @if (c.fundacao_data) {
+              Fundado em {{ c.fundacao_data }} ·
+            }
+            {{ c.cidade || 'São Paulo' }}, {{ c.pais }}
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <div class="filter-pills">
+            <button
+              type="button"
+              class="btn"
+              [class.active]="filtroOficial() === 'todos'"
+              (click)="definirFiltroOficial('todos')"
+            >
+              Todos os jogos
+            </button>
+            <button
+              type="button"
+              class="btn"
+              [class.active]="filtroOficial() === 'oficiais'"
+              (click)="definirFiltroOficial('oficiais')"
+            >
+              Só Oficiais
+            </button>
+            <button
+              type="button"
+              class="btn"
+              [class.active]="filtroOficial() === 'amistosos'"
+              (click)="definirFiltroOficial('amistosos')"
+            >
+              Só Amistosos
+            </button>
+          </div>
+
+          <label class="year-select">
+            <span class="muted">Ano/Temporada:</span>
+            <select
+              class="select-input"
+              [ngModel]="temporadaSelecionada()"
+              (ngModelChange)="alterarTemporada($event)"
+            >
+              <option value="">Todos os anos</option>
+              @for (ano of dashboard()?.temporadas_disponiveis ?? []; track ano) {
+                <option [value]="ano">{{ ano }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="kpis">
+        <div class="kpi">
+          <span class="muted">Jogos</span>
+          <strong>{{ c.estatisticas.jogos }}</strong>
+        </div>
+        <div class="kpi kpi-win">
+          <span class="muted">Vitórias</span>
+          <strong>{{ c.estatisticas.vitorias }}</strong>
+        </div>
+        <div class="kpi kpi-draw">
+          <span class="muted">Empates</span>
+          <strong>{{ c.estatisticas.empates }}</strong>
+        </div>
+        <div class="kpi kpi-loss">
+          <span class="muted">Derrotas</span>
+          <strong>{{ c.estatisticas.derrotas }}</strong>
+        </div>
+        <div class="kpi">
+          <span class="muted">Saldo de Gols</span>
+          <strong>{{ c.estatisticas.saldo_gols >= 0 ? '+' : '' }}{{ c.estatisticas.saldo_gols }}</strong>
+        </div>
+        <div class="kpi kpi-accent">
+          <span class="muted">Aproveitamento</span>
+          <strong>{{ c.estatisticas.aproveitamento_pct }}%</strong>
+        </div>
+        <div class="kpi">
+          <span class="muted">Títulos</span>
+          <strong>{{ c.estatisticas.titulos_total }}</strong>
+        </div>
+      </section>
+
+      @if (dashboard(); as d) {
+        <section class="dashboards-home" aria-label="Dashboards do Clube">
+          <article class="chart-card chart-wide">
+            <div class="chart-head">
+              <div>
+                <span class="tag">Evolução histórica</span>
+                <h2>Aproveitamento por Ano / Temporada</h2>
+              </div>
+              <div class="legend-inline">
+                <span class="legend-dot dot-win">Aproveitamento (%)</span>
+              </div>
+            </div>
+
+            <div class="vchart-grid">
+              @for (a of d.por_ano; track a.temporada) {
+                <div class="vchart-col">
+                  <div class="vchart-val">{{ a.aproveitamento_pct }}%</div>
+                  <div class="vchart-track">
+                    <div
+                      class="vchart-bar"
+                      [style.height.%]="a.aproveitamento_pct"
+                      [title]="a.temporada + ': ' + a.vitorias + 'V ' + a.empates + 'E ' + a.derrotas + 'D'"
+                    ></div>
+                  </div>
+                  <div class="vchart-label">{{ a.temporada }}</div>
+                  <div class="vchart-sub">{{ a.jogos }}J · {{ a.vitorias }}V {{ a.empates }}E {{ a.derrotas }}D</div>
+                </div>
+              }
+            </div>
+          </article>
+
+          <article class="chart-card chart-wide">
+            <div class="chart-head">
+              <div>
+                <span class="tag">Ataque e defesa</span>
+                <h2>Gols Pró vs Gols Contra por Ano</h2>
+              </div>
+              <div class="legend-inline">
+                <span class="legend-dot dot-win">Gols Pró</span>
+                <span class="legend-dot dot-loss">Gols Contra</span>
+              </div>
+            </div>
+
+            <div class="vchart-grid">
+              @for (a of d.por_ano; track a.temporada) {
+                <div class="vchart-col">
+                  <div class="vchart-val">{{ a.gols_pro }} x {{ a.gols_contra }}</div>
+                  <div class="vchart-pair">
+                    <div class="vchart-track-narrow">
+                      <div
+                        class="vchart-bar"
+                        [style.height.%]="(a.gols_pro / maxGolsAno()) * 100"
+                      ></div>
+                    </div>
+                    <div class="vchart-track-narrow">
+                      <div
+                        class="vchart-bar-loss"
+                        [style.height.%]="(a.gols_contra / maxGolsAno()) * 100"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="vchart-label">{{ a.temporada }}</div>
+                  <div class="vchart-sub">Saldo {{ a.gols_pro - a.gols_contra >= 0 ? '+' : '' }}{{ a.gols_pro - a.gols_contra }}</div>
+                </div>
+              }
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <div>
+                <span class="tag">Balanço geral</span>
+                <h2>Resultados & Mando</h2>
+              </div>
+            </div>
+
+            <div class="donut-layout">
+              <svg class="donut-svg" viewBox="0 0 140 140" aria-hidden="true">
+                <circle cx="70" cy="70" r="54" class="donut-bg" />
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="54"
+                  class="donut-seg-win"
+                  [attr.stroke-dasharray]="donutDash().vitoriasLen + ' ' + donutDash().circunferencia"
+                  [attr.stroke-dashoffset]="donutDash().vitoriasOffset"
+                />
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="54"
+                  class="donut-seg-draw"
+                  [attr.stroke-dasharray]="donutDash().empatesLen + ' ' + donutDash().circunferencia"
+                  [attr.stroke-dashoffset]="donutDash().empatesOffset"
+                />
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="54"
+                  class="donut-seg-loss"
+                  [attr.stroke-dasharray]="donutDash().derrotasLen + ' ' + donutDash().circunferencia"
+                  [attr.stroke-dashoffset]="donutDash().derrotasOffset"
+                />
+                <text x="70" y="67" text-anchor="middle" class="donut-center-val">
+                  {{ c.estatisticas.aproveitamento_pct }}%
+                </text>
+                <text x="70" y="85" text-anchor="middle" class="donut-center-sub">
+                  aproveit.
+                </text>
+              </svg>
+
+              <div class="mando-list">
+                @for (m of d.por_mando; track m.mando) {
+                  <div class="mando-item">
+                    <div class="mando-top">
+                      <strong>{{ m.mando }}</strong>
+                      <span>{{ m.aproveitamento_pct }}%</span>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill" [style.width.%]="m.aproveitamento_pct"></div>
+                    </div>
+                    <div class="muted">{{ m.jogos }}J · {{ m.vitorias }}V {{ m.empates }}E {{ m.derrotas }}D</div>
+                  </div>
+                }
+
+                <div class="cat-pills">
+                  @for (cat of d.por_categoria; track cat.categoria) {
+                    <span class="cat-chip">
+                      {{ cat.categoria }} ({{ cat.oficial ? 'Oficial' : 'Amistoso' }}): {{ cat.jogos }}J
+                    </span>
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      }
+    }
+
+    <nav class="tabs">
+      <button
+        type="button"
+        class="btn"
+        [class.active]="abaAtiva() === 'partidas'"
+        (click)="selecionarAba('partidas')"
+      >
+        Partidas & Resultados ({{ totalPartidas() }})
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.active]="abaAtiva() === 'torneios'"
+        (click)="selecionarAba('torneios')"
+      >
+        Por Torneio ({{ torneios().length }})
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.active]="abaAtiva() === 'conquistas'"
+        (click)="selecionarAba('conquistas')"
+      >
+        Sala de Troféus ({{ conquistas().length }})
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.active]="abaAtiva() === 'adversarios'"
+        (click)="selecionarAba('adversarios')"
+      >
+        Confrontos Diretos
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.active]="abaAtiva() === 'jogadores'"
+        (click)="selecionarAba('jogadores')"
+      >
+        Jogadores ({{ jogadores().length }})
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.active]="abaAtiva() === 'comissao'"
+        (click)="selecionarAba('comissao')"
+      >
+        Treinadores & Dirigentes ({{ comissao().length }})
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.active]="abaAtiva() === 'recordes'"
+        (click)="selecionarAba('recordes')"
+      >
+        Recordes
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.active]="abaAtiva() === 'historia'"
+        (click)="selecionarAba('historia')"
+      >
+        História
+      </button>
+    </nav>
+
+    <div class="workspace-grid">
+      <div>
+        @if (abaAtiva() === 'partidas') {
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Partidas e Resultados</h2>
+              <div class="filters-inline">
+                <select
+                  class="select-input"
+                  [ngModel]="competicaoFiltro()"
+                  (ngModelChange)="competicaoFiltro.set($event); filtrarPartidas()"
+                >
+                  <option value="">Todos os torneios</option>
+                  @for (t of torneios(); track t.competicao_id) {
+                    <option [value]="t.competicao_id">{{ t.competicao_nome }}</option>
+                  }
+                </select>
+                <select
+                  class="select-input"
+                  [ngModel]="mandoFiltro()"
+                  (ngModelChange)="mandoFiltro.set($event); filtrarPartidas()"
+                >
+                  <option value="">Casa e Fora</option>
+                  <option value="casa">Mandante (Casa)</option>
+                  <option value="fora">Visitante (Fora)</option>
+                </select>
+                <input
+                  type="search"
+                  class="search-input"
+                  placeholder="Buscar adversário, competição ou estádio..."
+                  [ngModel]="buscaTexto()"
+                  (ngModelChange)="buscaTexto.set($event)"
+                  (keyup.enter)="filtrarPartidas()"
+                />
+                <label class="year-select">
+                  <input
+                    type="checkbox"
+                    [ngModel]="incluirSemPlacar()"
+                    (ngModelChange)="incluirSemPlacar.set($event); filtrarPartidas()"
+                  />
+                  <span class="muted">Incluir sem placar</span>
+                </label>
+                <button type="button" class="btn" (click)="filtrarPartidas()">Filtrar</button>
+              </div>
+            </div>
+
+            @if (partidas().length === 0) {
+              <p class="muted">Nenhuma partida encontrada para os filtros atuais.</p>
+            } @else {
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Competição</th>
+                    <th>Confronto</th>
+                    <th>Placar</th>
+                    <th>Mídia</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (p of partidas(); track p.id) {
+                    <tr
+                      class="clickable-row"
+                      [class.selected-row]="partidaSelecionada()?.id === p.id"
+                      (click)="selecionarPartida(p)"
+                    >
+                      <td>{{ p.data_partida }}</td>
+                      <td>
+                        {{ p.competicao_nome }}
+                        <span class="tag">{{ p.competicao_oficial ? 'Oficial' : 'Amistoso' }}</span>
+                      </td>
+                      <td>
+                        <div class="match-teams">
+                          <span class="team-inline">
+                            @if (p.mandante_escudo_url; as escM) {
+                              <img class="mini-crest" [src]="escM" [alt]="p.mandante_nome" />
+                            }
+                            {{ p.mandante_nome }}
+                          </span>
+                          <span class="muted">x</span>
+                          <span class="team-inline">
+                            @if (p.visitante_escudo_url; as escV) {
+                              <img class="mini-crest" [src]="escV" [alt]="p.visitante_nome" />
+                            }
+                            {{ p.visitante_nome }}
+                          </span>
+                        </div>
+                      </td>
+                      <td>
+                        <strong>{{ p.gols_mandante ?? '-' }} x {{ p.gols_visitante ?? '-' }}</strong>
+                        @if (p.penaltis_mandante !== null && p.penaltis_visitante !== null) {
+                          <span class="muted">({{ p.penaltis_mandante }}-{{ p.penaltis_visitante }} pen)</span>
+                        }
+                      </td>
+                      <td>{{ p.midias.length > 0 ? 'Vídeo' : '—' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+
+              @if (totalPaginasPartidas() > 1) {
+                <div class="pager">
+                  <button
+                    type="button"
+                    class="btn"
+                    [disabled]="paginaPartidas() <= 1"
+                    (click)="irParaPaginaPartidas(paginaPartidas() - 1)"
+                  >
+                    Anterior
+                  </button>
+                  <span class="muted">
+                    Página {{ paginaPartidas() }} de {{ totalPaginasPartidas() }} ({{ totalPartidas() }} jogos)
+                  </span>
+                  <button
+                    type="button"
+                    class="btn"
+                    [disabled]="paginaPartidas() >= totalPaginasPartidas()"
+                    (click)="irParaPaginaPartidas(paginaPartidas() + 1)"
+                  >
+                    Próxima
+                  </button>
+                </div>
+              }
+            }
+          </section>
+        }
+
+        @if (abaAtiva() === 'torneios') {
+          <section class="panel">
+            <h2>Classificação e Retrospecto por Torneio</h2>
+            <p class="muted">Clique em qualquer competição para ver as partidas dela.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Torneio</th>
+                  <th>Tipo</th>
+                  <th>J</th>
+                  <th>V</th>
+                  <th>E</th>
+                  <th>D</th>
+                  <th>GP / GC</th>
+                  <th>SG</th>
+                  <th>Aprov.</th>
+                  <th>Títulos</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (t of torneios(); track t.competicao_id) {
+                  <tr class="clickable-row" (click)="filtrarPorTorneio(t.competicao_id)">
+                    <td><strong>{{ t.competicao_nome }}</strong></td>
+                    <td><span class="tag">{{ t.oficial ? 'Oficial' : 'Amistoso' }}</span></td>
+                    <td>{{ t.jogos }}</td>
+                    <td>{{ t.vitorias }}</td>
+                    <td>{{ t.empates }}</td>
+                    <td>{{ t.derrotas }}</td>
+                    <td>{{ t.gols_pro }} / {{ t.gols_contra }}</td>
+                    <td>{{ t.saldo_gols >= 0 ? '+' : '' }}{{ t.saldo_gols }}</td>
+                    <td><strong>{{ t.aproveitamento_pct }}%</strong></td>
+                    <td>{{ t.titulos > 0 ? t.titulos : '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        }
+
+        @if (abaAtiva() === 'comissao') {
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Treinadores, Presidentes & Diretores</h2>
+              <div class="filter-pills">
+                <button
+                  type="button"
+                  class="btn"
+                  [class.active]="papelComissao() === ''"
+                  (click)="papelComissao.set('')"
+                >
+                  Todos ({{ comissao().length }})
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  [class.active]="papelComissao() === 'treinador'"
+                  (click)="papelComissao.set('treinador')"
+                >
+                  Treinadores
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  [class.active]="papelComissao() === 'presidente'"
+                  (click)="papelComissao.set('presidente')"
+                >
+                  Presidentes
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  [class.active]="papelComissao() === 'diretor'"
+                  (click)="papelComissao.set('diretor')"
+                >
+                  Diretores
+                </button>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Cargo</th>
+                  <th>Período</th>
+                  <th>Títulos</th>
+                  <th>J</th>
+                  <th>V / E / D</th>
+                  <th>Aprov.</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of comissaoFiltrada(); track p.id) {
+                  <tr>
+                    <td>
+                      <strong>{{ p.nome }}</strong>
+                      @if (p.observacoes) {
+                        <div class="muted">{{ p.observacoes }}</div>
+                      }
+                    </td>
+                    <td><span class="tag">{{ p.papel }}</span></td>
+                    <td>{{ p.periodo_texto || '—' }}</td>
+                    <td><strong>{{ p.titulos_total > 0 ? p.titulos_total : '—' }}</strong></td>
+                    <td>{{ p.jogos > 0 ? p.jogos : '—' }}</td>
+                    <td>
+                      @if (p.jogos > 0) {
+                        {{ p.vitorias }} / {{ p.empates }} / {{ p.derrotas }}
+                      } @else {
+                        —
+                      }
+                    </td>
+                    <td>{{ p.jogos > 0 ? p.aproveitamento_pct + '%' : '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        }
+
+        @if (abaAtiva() === 'conquistas') {
+          <section class="panel">
+            <h2>Sala de Troféus</h2>
+            @if (conquistas().length === 0) {
+              <p class="muted">Nenhuma conquista cadastrada para este filtro.</p>
+            } @else {
+              <div class="grid-cards">
+                @for (t of conquistas(); track t.id) {
+                  <article class="card-item">
+                    <span class="tag">{{ t.ano }}</span>
+                    <h3>{{ t.titulo_exibicao }}</h3>
+                    <div class="muted">{{ t.competicao_nome }}</div>
+                    @if (t.tecnico_nome) {
+                      <div class="muted">Técnico: {{ t.tecnico_nome }}</div>
+                    }
+                  </article>
+                }
+              </div>
+            }
+          </section>
+        }
+
+        @if (abaAtiva() === 'adversarios') {
+          <section class="panel">
+            <h2>Confrontos Diretos</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Adversário</th>
+                  <th>J</th>
+                  <th>V</th>
+                  <th>E</th>
+                  <th>D</th>
+                  <th>SG</th>
+                  <th>Aprov.</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (adv of adversarios(); track adv.adversario_id) {
+                  <tr>
+                    <td>
+                      <span class="team-inline">
+                        @if (adv.adversario_escudo_url; as escAdv) {
+                          <img class="mini-crest" [src]="escAdv" [alt]="adv.adversario_nome" />
+                        }
+                        {{ adv.adversario_nome }}
+                      </span>
+                    </td>
+                    <td>{{ adv.jogos }}</td>
+                    <td>{{ adv.vitorias }}</td>
+                    <td>{{ adv.empates }}</td>
+                    <td>{{ adv.derrotas }}</td>
+                    <td>{{ adv.saldo_gols >= 0 ? '+' : '' }}{{ adv.saldo_gols }}</td>
+                    <td>{{ adv.aproveitamento_pct }}%</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        }
+
+        @if (abaAtiva() === 'jogadores') {
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Jogadores, Artilheiros & Escalações</h2>
+              <div class="filters-inline">
+                <select
+                  class="select-input"
+                  [ngModel]="temporadaJogadores()"
+                  (ngModelChange)="temporadaJogadores.set($event); filtrarJogadores()"
+                >
+                  <option value="">Todos os tempos (histórico)</option>
+                  @for (ano of dashboard()?.temporadas_disponiveis ?? []; track ano) {
+                    <option [value]="ano">Temporada {{ ano }}</option>
+                  }
+                </select>
+                <input
+                  type="search"
+                  class="search-input"
+                  placeholder="Buscar jogador..."
+                  [ngModel]="buscaJogador()"
+                  (ngModelChange)="buscaJogador.set($event)"
+                  (keyup.enter)="filtrarJogadores()"
+                />
+                <button type="button" class="btn" (click)="filtrarJogadores()">Filtrar</button>
+              </div>
+            </div>
+            <p class="muted">Clique em um jogador para abrir a ficha técnica completa no painel ao lado.</p>
+            @if (jogadores().length === 0) {
+              <p class="muted">Nenhum jogador encontrado para este ano/filtro.</p>
+            } @else {
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jogador</th>
+                    <th>Posição</th>
+                    <th>Jogos</th>
+                    <th>Gols</th>
+                    <th>Títulos</th>
+                    <th>Aprov.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (j of jogadores(); track j.id) {
+                    <tr
+                      class="clickable-row"
+                      [class.selected-row]="jogadorSelecionado()?.id === j.id"
+                      (click)="selecionarJogador(j)"
+                    >
+                      <td>
+                        <span class="team-inline">
+                          @if (j.foto_url; as foto) {
+                            <img class="mini-avatar" [src]="foto" [alt]="j.nome" />
+                          }
+                          <strong>{{ j.nome }}</strong>
+                        </span>
+                      </td>
+                      <td>{{ j.posicao || '—' }}</td>
+                      <td>{{ j.jogos }}</td>
+                      <td><strong>{{ j.gols }}</strong></td>
+                      <td>{{ j.titulos > 0 ? j.titulos : '—' }}</td>
+                      <td>{{ j.aproveitamento_pct > 0 ? j.aproveitamento_pct + '%' : '—' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </section>
+        }
+
+        @if (abaAtiva() === 'recordes') {
+          <section class="panel">
+            <h2>Recordes do Clube</h2>
+            @if (recordes().length === 0) {
+              <p class="muted">Nenhum recorde curado cadastrado ainda.</p>
+            } @else {
+              <div class="grid-cards">
+                @for (r of recordes(); track r.id) {
+                  <article class="card-item">
+                    <span class="tag">{{ r.categoria }}</span>
+                    <h3>{{ r.titulo }}</h3>
+                    <strong>{{ r.valor_destaque }}</strong>
+                    @if (r.descricao) {
+                      <p class="muted">{{ r.descricao }}</p>
+                    }
+                  </article>
+                }
+              </div>
+            }
+          </section>
+        }
+
+        @if (abaAtiva() === 'historia') {
+          <section class="panel">
+            <h2>Linha do Tempo Histórica</h2>
+            @if (historia().length === 0) {
+              <p class="muted">Nenhum marco histórico curado cadastrado ainda.</p>
+            } @else {
+              <div class="timeline">
+                @for (h of historia(); track h.id) {
+                  <article class="card-item">
+                    <span class="tag">{{ h.ano }}</span>
+                    <h3>{{ h.titulo }}</h3>
+                    <p class="muted">{{ h.narrativa_markdown }}</p>
+                  </article>
+                }
+              </div>
+            }
+          </section>
+        }
+      </div>
+
+      <aside class="side-detail">
+        @if (abaAtiva() === 'jogadores' && jogadorSelecionado(); as jf) {
+          <span class="tag">Ficha Técnica do Jogador</span>
+          <div class="player-hero">
+            @if (jf.foto_url; as foto) {
+              <img class="player-photo" [src]="foto" [alt]="jf.nome" />
+            }
+            <div>
+              <h3 class="detail-title" style="margin: 0;">{{ jf.nome }}</h3>
+              @if (jf.nome_completo && jf.nome_completo !== jf.nome) {
+                <div class="muted">{{ jf.nome_completo }}</div>
+              }
+              <div class="muted">
+                {{ jf.posicao || 'Jogador' }}
+                @if (jf.nacionalidade) {
+                  · {{ jf.nacionalidade }}
+                }
+              </div>
+              <div class="muted" style="margin-top: 0.2rem;">
+                @if (jf.idade) {
+                  Idade: <strong>{{ jf.idade }} anos</strong>
+                }
+                @if (jf.altura_cm) {
+                  · Altura: <strong>{{ (jf.altura_cm / 100).toFixed(2) }} m</strong>
+                }
+                @if (jf.peso_kg) {
+                  · Peso: <strong>{{ jf.peso_kg }} kg</strong>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="player-stats-grid">
+            <div class="pstat"><span class="muted">Jogos</span><strong>{{ jf.jogos }}</strong></div>
+            <div class="pstat"><span class="muted">Gols</span><strong>{{ jf.gols }}</strong></div>
+            <div class="pstat"><span class="muted">Títulos</span><strong>{{ jf.titulos }}</strong></div>
+            <div class="pstat"><span class="muted">Aprov.</span><strong>{{ jf.aproveitamento_pct }}%</strong></div>
+          </div>
+
+          @if (jf.temporadas.length > 0) {
+            <div style="margin-top: 0.75rem;">
+              <span class="muted">Temporadas registradas:</span>
+              <div class="cat-pills" style="margin-top: 0.35rem;">
+                @for (t of jf.temporadas; track t) {
+                  <span class="cat-chip">{{ t }}</span>
+                }
+              </div>
+            </div>
+          }
+
+          @if (jf.ultimas_partidas.length > 0) {
+            <div style="margin-top: 0.85rem;">
+              <strong>Últimas partidas registradas:</strong>
+              <ul class="lineup-list">
+                @for (up of jf.ultimas_partidas.slice(0, 8); track up.partida_id) {
+                  <li>
+                    {{ up.data_partida }} · {{ up.mandante_nome }}
+                    {{ up.gols_mandante ?? '-' }}x{{ up.gols_visitante ?? '-' }} {{ up.visitante_nome }}
+                    @if (up.gols > 0) {
+                      <span class="tag">{{ up.gols }} gol(s)</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        } @else if (partidaSelecionada(); as sel) {
+          <span class="tag">Detalhe em foco</span>
+          <h3 class="detail-title">
+            <span class="team-inline">
+              @if (sel.mandante_escudo_url; as escM) {
+                <img class="mini-crest" [src]="escM" [alt]="sel.mandante_nome" />
+              }
+              {{ sel.mandante_nome }}
+            </span>
+            {{ sel.gols_mandante ?? '-' }} x {{ sel.gols_visitante ?? '-' }}
+            <span class="team-inline">
+              @if (sel.visitante_escudo_url; as escV) {
+                <img class="mini-crest" [src]="escV" [alt]="sel.visitante_nome" />
+              }
+              {{ sel.visitante_nome }}
+            </span>
+          </h3>
+          <div class="muted">
+            {{ sel.data_partida }} · {{ sel.competicao_nome }} ({{ sel.temporada }})
+            @if (sel.estadio_nome) {
+              · {{ sel.estadio_nome }}
+            }
+            @if (sel.publico) {
+              · Público: {{ sel.publico }}
+            }
+          </div>
+
+          @if (sel.observacoes_curadas) {
+            <p class="detail-notes">{{ sel.observacoes_curadas }}</p>
+          }
+
+          @if (sel.escalacao && sel.escalacao.length > 0) {
+            <div class="lineup-box">
+              <strong>Escalação do Palmeiras ({{ sel.escalacao.length }} atletas)</strong>
+              <ul class="lineup-list">
+                @for (esc of sel.escalacao; track esc.jogador_id) {
+                  <li>
+                    <span class="team-inline">
+                      @if (esc.foto_url; as foto) {
+                        <img class="mini-avatar" [src]="foto" [alt]="esc.jogador_nome" />
+                      }
+                      <span>{{ esc.jogador_nome }}</span>
+                    </span>
+                    <span class="muted">
+                      @if (esc.gols > 0) { ⚽{{ esc.gols }} }
+                      @if (esc.cartoes_amarelos > 0) { 🟨 }
+                      @if (esc.cartao_vermelho) { 🟥 }
+                    </span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          @if (sel.midias.length > 0) {
+            @for (m of sel.midias; track m.id) {
+              @if (obterEmbedSeguro(m.url_ou_embed); as safeUrl) {
+                <iframe
+                  class="video-frame"
+                  [src]="safeUrl"
+                  [title]="m.titulo || 'Melhores momentos'"
+                  allowfullscreen
+                ></iframe>
+              } @else {
+                <div class="video-box">
+                  <a [href]="m.url_ou_embed" target="_blank" rel="noopener noreferrer">
+                    Abrir mídia ({{ m.provedor }})
+                  </a>
+                </div>
+              }
+            }
+          } @else {
+            <div class="video-box">
+              Sem vídeo cadastrado para esta partida ainda.
+            </div>
+          }
+        } @else {
+          <span class="tag">Detalhe em foco</span>
+          <p class="muted" style="margin-top: 0.75rem;">
+            Selecione uma partida na tabela para ver súmula, observações e vídeo.
+          </p>
+        }
+      </aside>
+    </div>
+  }
+
+  <router-outlet />
+</div>

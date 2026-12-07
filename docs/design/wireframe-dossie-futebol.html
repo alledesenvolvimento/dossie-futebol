@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wireframe — Dossiê do Futebol (Palmeiras)</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --surface-alt: #eef2f0;
+      --text: #101914;
+      --muted: #526359;
+      --border: #d7e0db;
+      --accent: #0b6e4f;
+      --accent-soft: #e2f3ec;
+      --accent-contrast: #ffffff;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b130f;
+      --surface: #121e18;
+      --surface-alt: #182820;
+      --text: #edf4f0;
+      --muted: #98aea2;
+      --border: #25382e;
+      --accent: #22a074;
+      --accent-soft: #133528;
+      --accent-contrast: #06120c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { width: min(96vw, 1600px); margin: 0 auto; padding: 1.5rem 2rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .crest {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--accent);
+      color: var(--accent-contrast); display: grid; place-items: center; font-weight: 700;
+    }
+    .btn {
+      padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; font-weight: 500;
+    }
+    .btn.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+    .hero {
+      margin-top: 1.25rem; padding: 1.5rem; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center;
+    }
+    .hero h1 { margin: 0; font-size: 1.75rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .filter-pills, .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem; margin-top: 1.25rem;
+    }
+    @media (min-width: 1100px) {
+      .kpis { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem;
+    }
+    .kpi strong { display: block; font-size: 1.5rem; margin-top: 0.25rem; }
+    .workspace-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.25rem;
+      align-items: start;
+    }
+    @media (min-width: 1100px) {
+      .workspace-grid { grid-template-columns: minmax(0, 1.65fr) minmax(360px, 1fr); }
+    }
+    .panel {
+      display: none; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem;
+    }
+    .panel.active { display: block; }
+    .side-detail {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.35rem; position: sticky; top: 1.25rem;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(--border); }
+    .tag {
+      display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px;
+      font-size: 0.75rem; background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card-item {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem;
+    }
+    .video-box {
+      margin-top: 0.75rem; padding: 1rem; border: 1px dashed var(--border);
+      border-radius: 10px; text-align: center; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="crest">SEP</div>
+        <div>
+          <strong>Dossiê do Futebol</strong>
+          <div class="muted">Wireframe Oficial · Tema Claro e Escuro</div>
+        </div>
+      </div>
+      <button class="btn" onclick="toggleTheme()">Alternar Tema</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="tag">Clube em foco</span>
+        <h1>Sociedade Esportiva Palmeiras</h1>
+        <div class="muted">Fundado em 26/08/1914 (Palestra Itália) · São Paulo, Brasil · Allianz Parque</div>
+      </div>
+      <div class="filter-pills">
+        <button class="btn active">Todos os jogos</button>
+        <button class="btn">Só Oficiais</button>
+        <button class="btn">Só Amistosos</button>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><span class="muted">Jogos</span><strong>3</strong></div>
+      <div class="kpi"><span class="muted">Vitórias</span><strong>2</strong></div>
+      <div class="kpi"><span class="muted">Empates</span><strong>1</strong></div>
+      <div class="kpi"><span class="muted">Derrotas</span><strong>0</strong></div>
+      <div class="kpi"><span class="muted">Saldo de Gols</span><strong>+3</strong></div>
+      <div class="kpi"><span class="muted">Aproveitamento</span><strong>77,8%</strong></div>
+      <div class="kpi"><span class="muted">Títulos</span><strong>2</strong></div>
+    </section>
+
+    <nav class="tabs">
+      <button class="btn active" onclick="openTab('partidas', this)">Partidas & Resultados</button>
+      <button class="btn" onclick="openTab('conquistas', this)">Sala de Troféus</button>
+      <button class="btn" onclick="openTab('adversarios', this)">Confrontos Diretos</button>
+      <button class="btn" onclick="openTab('recordes', this)">Recordes</button>
+      <button class="btn" onclick="openTab('historia', this)">História</button>
+    </nav>
+
+    <div class="workspace-grid">
+      <div>
+        <section id="partidas" class="panel active">
+          <h2>Partidas e Resultados</h2>
+          <div class="muted">Filtros: Temporada · Competição · Mando (Casa/Fora) · Busca textual</div>
+          <table>
+            <thead>
+              <tr><th>Data</th><th>Competição</th><th>Confronto</th><th>Placar</th><th>Mídia</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>16/06/1999</td>
+                <td>Libertadores <span class="tag">Oficial</span></td>
+                <td>Palmeiras x Deportivo Cali</td>
+                <td><strong>2 x 1</strong> (4-3 pen)</td>
+                <td>Vídeo disponível</td>
+              </tr>
+              <tr>
+                <td>22/07/1951</td>
+                <td>Copa Rio Internacional <span class="tag">Oficial</span></td>
+                <td>Juventus x Palmeiras</td>
+                <td><strong>2 x 2</strong></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>24/01/1915</td>
+                <td>Amistoso <span class="tag">Amistoso</span></td>
+                <td>Savoya x Palestra Itália</td>
+                <td><strong>0 x 2</strong></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="conquistas" class="panel">
+          <h2>Sala de Troféus</h2>
+          <div class="grid-cards">
+            <div class="card-item"><span class="tag">1999</span><h3>Copa Libertadores 1999</h3><div class="muted">Técnico: Luiz Felipe Scolari</div></div>
+            <div class="card-item"><span class="tag">1951</span><h3>Copa Rio Internacional 1951</h3><div class="muted">Técnico: Ventura Cambón</div></div>
+          </div>
+        </section>
+
+        <section id="adversarios" class="panel">
+          <h2>Confrontos Diretos</h2>
+          <table>
+            <thead><tr><th>Adversário</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Aprov.</th></tr></thead>
+            <tbody>
+              <tr><td>Deportivo Cali</td><td>1</td><td>1</td><td>0</td><td>0</td><td>+1</td><td>100%</td></tr>
+              <tr><td>Juventus</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>33,3%</td></tr>
+              <tr><td>Savoya</td><td>1</td><td>1</td><td>0</td><td>0</td><td>+2</td><td>100%</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="recordes" class="panel">
+          <h2>Recordes do Clube</h2>
+          <div class="grid-cards">
+            <div class="card-item"><span class="tag">Títulos</span><h3>Maior campeão nacional</h3><strong>12 títulos brasileiros</strong></div>
+          </div>
+        </section>
+
+        <section id="historia" class="panel">
+          <h2>Linha do Tempo Histórica</h2>
+          <div class="card-item">
+            <span class="tag">1914</span>
+            <h3>Fundação do Palestra Itália</h3>
+            <p class="muted">26/08/1914 — Nasce o Palestra Itália em São Paulo.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-detail">
+        <span class="tag">Detalhe em foco</span>
+        <h3 style="margin: 0.5rem 0 0.25rem;">Palmeiras 2 x 1 Deportivo Cali</h3>
+        <div class="muted">16/06/1999 · Copa Libertadores · Palestra Itália · Público: 32.000</div>
+        <p style="margin-top: 0.85rem;">
+          Vitória nos pênaltis (4–3) que garantiu o primeiro título da Libertadores.
+        </p>
+        <div class="video-box">
+          Player de Vídeo / Melhores Momentos (YouTube / ScoreBat)
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    }
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tabs .btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

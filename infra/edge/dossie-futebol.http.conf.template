@@ -1,0 +1,14 @@
+# Bloco do Dossiê do Futebol na borda (/opt/edge/conf.d/), modo HTTP (apenas ACME Let's Encrypt).
+# Variáveis: PROJETO_DOMINIO.
+server {
+    listen 80;
+    server_name ${PROJETO_DOMINIO};
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 404;
+    }
+}

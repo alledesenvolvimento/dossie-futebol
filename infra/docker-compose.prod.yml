@@ -1,0 +1,68 @@
+name: dossie-prod
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: dossie-prod-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - dossie_futebol_pgdata_prod:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.backend
+    image: dossie-prod-backend:local
+    container_name: dossie-prod-api
+    restart: unless-stopped
+    env_file:
+      - ${VPS_ENV_FILE:-../.env}
+    environment:
+      POSTGRES_HOST: dossie-prod-postgres
+      POSTGRES_PORT: 5432
+    networks:
+      - internal
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.frontend
+    image: dossie-prod-web:local
+    container_name: dossie-prod-web
+    restart: unless-stopped
+    environment:
+      WEB_PORTA_INTERNA: ${WEB_PORTA_INTERNA}
+      API_PORT: ${API_PORT}
+    networks:
+      - internal
+      - edge
+    depends_on:
+      - backend
+
+networks:
+  internal:
+    name: dossie-prod_internal
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${REDE_INTERNA_CIDR}
+  edge:
+    external: true
+    name: ${REDE_BORDA:-edge}
+
+volumes:
+  dossie_futebol_pgdata_prod:

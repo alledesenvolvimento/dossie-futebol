@@ -1,0 +1,96 @@
+{
+  "partidas": [
+    {
+      "id_externo": "hist-1915-01-24-savoya",
+      "data": "1915-01-24",
+      "hora": null,
+      "temporada": "1915",
+      "competicao": {
+        "nome": "Amistoso",
+        "categoria": "amistoso",
+        "ambito": "amistoso",
+        "oficial": false
+      },
+      "mandante": "Savoya",
+      "visitante": "Palestra Itália",
+      "gols_mandante": 0,
+      "gols_visitante": 2,
+      "estadio": "Votorantim",
+      "cidade": "Sorocaba",
+      "pais": "Brasil",
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1951-07-22-juventus",
+      "data": "1951-07-22",
+      "hora": "15:00:00",
+      "temporada": "1951",
+      "competicao": {
+        "nome": "Copa Rio Internacional",
+        "categoria": "internacional",
+        "ambito": "mundial",
+        "oficial": true
+      },
+      "mandante": "Juventus",
+      "visitante": "Palmeiras",
+      "gols_mandante": 2,
+      "gols_visitante": 2,
+      "estadio": "Maracanã",
+      "cidade": "Rio de Janeiro",
+      "pais": "Brasil",
+      "publico": 100093,
+      "status": "finalizada"
+    },
+    {
+      "id_externo": "hist-1999-06-16-deportivo-cali",
+      "data": "1999-06-16",
+      "hora": "21:40:00",
+      "temporada": "1999",
+      "competicao": {
+        "nome": "Copa Libertadores da América",
+        "categoria": "copa",
+        "ambito": "continental",
+        "oficial": true
+      },
+      "mandante": "Palmeiras",
+      "visitante": "Deportivo Cali",
+      "gols_mandante": 2,
+      "gols_visitante": 1,
+      "penaltis_mandante": 4,
+      "penaltis_visitante": 3,
+      "estadio": "Palestra Itália",
+      "cidade": "São Paulo",
+      "pais": "Brasil",
+      "publico": 32000,
+      "status": "finalizada"
+    }
+  ],
+  "conquistas": [
+    {
+      "clube": "Palmeiras",
+      "competicao": {
+        "nome": "Copa Rio Internacional",
+        "categoria": "internacional",
+        "ambito": "mundial",
+        "oficial": true
+      },
+      "ano": 1951,
+      "titulo_exibicao": "Copa Rio Internacional 1951",
+      "invicto": false,
+      "tecnico": "Ventura Cambón"
+    },
+    {
+      "clube": "Palmeiras",
+      "competicao": {
+        "nome": "Copa Libertadores da América",
+        "categoria": "copa",
+        "ambito": "continental",
+        "oficial": true
+      },
+      "ano": 1999,
+      "titulo_exibicao": "Copa Libertadores 1999",
+      "invicto": false,
+      "tecnico": "Luiz Felipe Scolari"
+    }
+  ]
+}
